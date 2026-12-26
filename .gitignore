@@ -1,0 +1,10 @@
+node_modules/
+.env
+.data/
+data/accounts.json
+data/sessions.json
+*.log
+
+data/sessions.json.tmp
+data/sessions.json.tmp.stale-*
+data/sessions.json.corrupt-*

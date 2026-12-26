@@ -1,0 +1,14 @@
+{
+  "accounts": [
+    {
+      "accountName": "YOUR_STEAM_LOGIN",
+      "games": [
+        730
+      ],
+      "customTitle": null,
+      "personaState": 1,
+      "sharedSecret": null,
+      "autoReplyMessage": null
+    }
+  ]
+}

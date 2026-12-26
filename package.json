@@ -1,0 +1,23 @@
+{
+  "name": "zyphynebooster",
+  "version": "1.5.17",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight Steam activity CLI with a fixed, in-place terminal dashboard",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "overrides": {
+    "adm-zip": "0.6.1",
+    "protobufjs": "7.6.6"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "jsonc-parser": "^3.3.1",
+    "steam-totp": "^2.1.2",
+    "steam-user": "^5.3.0"
+  }
+}
