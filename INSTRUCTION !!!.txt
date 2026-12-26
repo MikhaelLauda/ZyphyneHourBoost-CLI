@@ -1,0 +1,112 @@
+--------------------------------------
+Created and Tested by Mikhael Lauda
+--------------------------------------
+
+1. You need Node.js version 20 or newer
+If Node.js is not installed, install it before continuing
+https://nodejs.org/en/download --> download Windows Installer (.msi)
+
+2. Extract the ZIP/RAR
+Open ZyphyneBooster folder, and then open Windows Power Shell inside that ZyphyneBooster folder
+How to do that ?
+- Method 1 : Hold left Shift from your keyboard, and then inside the folder Right Clik using your mouse, choose "Open PowerShell window here"
+- Method 2 : inside the ZyphyneBooster folder, click the address bar, delete all of it and then type powershell, and press Enter. PowerShell will open in that folder.
+
+3. First of all, check your Node.js and npm version
+Type these command one by one
+node -v
+The respond should be like this "v24.21.0" --> if the respond is v20... or newer then you are good to go
+
+npm -v
+The respond should be like this "11.19.0"
+
+Once you make sure the Node.js v20... or newer, you can proceed to the next step
+
+4. Type npm install
+After that wait a few seconds
+
+5. Type Copy-Item .env.example .env
+A file .env will appear on the folder
+
+6. After that type notepad .env
+A notepad will appear and it contains something like this
+ZYPHYNEBOOSTER_SECRET=replace_with_a_random_secret_at_least_32_characters
+
+7. Back to the Power Shell window and type this on the Power Shell window
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+
+Something like this will show
+af527b518aa9761afa292eb15820cfc2bb71c668be51f42b65b47952bbb0b4fc
+
+Copy that, and paste to ZYPHYNEBOOSTER_SECRET=replace_with_a_random_secret_at_least_32_characters
+Paste after =
+
+So it become like this
+ZYPHYNEBOOSTER_SECRET=af527b518aa9761afa292eb15820cfc2bb71c668be51f42b65b47952bbb0b4fc
+
+8. Save the Notepad, and close the Notepad AND NEVER SHARE YOUR SECRET CODE !!!
+
+9. Type New-Item -ItemType Directory -Force data
+A new folder called data will appear
+
+10. Type Copy-Item example.accounts.json data/accounts.json
+accounts.json will appear inside data folder
+
+11. Type notepad data/accounts.json
+You have to put your Steam username, and 32 games (max) in format like this (you can use copy and paste)
+Make sure you copy from { until }
+
+{
+  "accounts": [
+    {
+      "accountName": "you_steam_username",
+      "games": [
+        730,      // Counter-Strike 2
+        812140,   // Assassin's Creed Odyssey
+        750920,   // Shadow of the Tomb Raider
+        582160,   // Assassin's Creed Origins
+        582010,   // Monster Hunter: World
+        578080    // PUBG: BATTLEGROUNDS // Last game doesn't need a comma at the end
+      ],
+      "customTitle": null,
+      "personaState": 1,
+      "sharedSecret": null,
+      "autoReplyMessage": null
+    }
+  ]
+}
+
+SOME NOTES :
+- accountName : Your Steam login username, not necessarily your profile nickname
+- games : Steam game AppIDs
+- customTitle : Optional custom game title, or null
+- personaState : 1 means Online
+
+Value / Status
+0 = Offline
+1 = Online
+2 = Busy
+3 = Away
+4 = Snooze
+5 = Looking to Trade
+6 = Looking to Play
+
+- sharedSecret : Optional Steam Guard authenticator secret; leave null to enter codes manually
+
+- autoReplyMessage : a custom message that you can create, when someone chat you, this auto reply will respond (leave null for no reply / respond)
+Example usage :
+"autoReplyMessage" : "Hi I'm currently away"
+
+12. After done setting your accounts.json, Save the Notepad and close the Notepad
+
+13. Back to the Power Shell window, type npm start
+
+14. Put your Steam password and press Enter
+
+15. Put your Steam Guard code and press Enter and wait for the authentication process
+
+16. Done, enjoy hour boosting
+
+--------------------------------------
+Created and Tested by Mikhael Lauda
+--------------------------------------
