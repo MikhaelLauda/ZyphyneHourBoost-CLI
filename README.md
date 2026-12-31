@@ -26,6 +26,8 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 Put the generated value after `ZYPHYNEBOOSTER_SECRET=` in `.env`. Do not share or commit `.env`.
 
 Edit `data/accounts.json` with your Steam login and AppIDs. JSONC comments are supported (including `//` comments).
+
+Before connecting, ZyphyneBooster validates every account entry. Account names must be non-empty and unique (case-insensitive), `games` must be an array with no more than 32 positive integer AppIDs, `personaState` must be an integer from 0 to 6 when supplied, and `customTitle`, `sharedSecret`, and `autoReplyMessage` must be strings or `null` when supplied. All detected errors are displayed together and startup stops before connecting to Steam. Duplicate game IDs are warnings, recorded in `data/config-validation.log`; they do not stop startup. Validation never edits or rewrites `data/accounts.json`.
 `customTitle` is sent as Steam's `game_extra_info` for the first configured AppID, while the real AppID remains the game identity on the main profile. `autoReplyMessage` is an optional reply to incoming direct friend messages; set it to `null` or an empty string to disable it.
 
 ```jsonc
@@ -78,6 +80,7 @@ The boost timer is a local session estimate, not a Steam-confirmed playtime meas
 - `data/accounts.json` stores account names, AppIDs, and (if configured) the Steam Guard shared secret. The shared secret is plaintext in this version; leave it `null` unless you understand the risk and protect the file.
 - `data/sessions.json` stores encrypted refresh tokens.
 - `data/session.log` records timestamped session-store load, encryption, temporary-file validation, replacement, failure, corruption-preservation, and decryption events. It never records passwords, Steam Guard codes, refresh tokens, or encryption secrets; logging is best-effort and cannot interrupt boosting.
+- `data/config-validation.log` records duplicate-game-ID warnings. Invalid account configuration is reported in the terminal and prevents Steam connections; the validator does not change `data/accounts.json`.
 - Session updates are written to `data/sessions.json.tmp`, validated, and then moved into place. A failed save does not intentionally truncate the previous session file. Abandoned temporary files are preserved with a `.stale-*` suffix. If the main JSON file is corrupted, it is preserved with a `.corrupt-*` suffix when a successful login produces a replacement; the application does not silently delete it.
 - No timer data file is created. Timer values exist only in memory for the current run. Losing or changing `ZYPHYNEBOOSTER_SECRET` makes saved tokens unreadable; sign in again to create a new session.
 - Passwords and one-time Steam Guard codes are not written to project files. Auto-replies apply only to incoming direct friend messages and are rate-limited per sender.

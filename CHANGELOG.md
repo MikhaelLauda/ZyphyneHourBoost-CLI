@@ -231,3 +231,17 @@ All notable changes to ZyphyneBooster are documented here, from the first releas
 - Reused the 1.5.16 patched build as the release base, retaining the `game_extra_info` custom Friends & Chat subtitle and optional `autoReplyMessage` behavior.
 - Preserved the 1.5.16 security safeguards, AES-256-GCM format, and existing `ZYPHYNEBOOSTER_SECRET`.
 - Kept the dashboard, authentication prompts, timers, reconnect behavior, and connection-history format unchanged.
+
+
+## [1.5.18] - 2026-12-31
+
+### Added
+- Added pre-connection validation for all configured accounts, including account names, game AppIDs, the 32-game limit, persona states, and optional field types.
+- Added aggregated configuration errors with account and field references; startup stops before any Steam account connects when validation fails.
+- Added warnings for duplicate game IDs and records them in `data/config-validation.log`.
+
+### Changed
+- Treat duplicate account names as configuration errors and compare names case-insensitively after trimming whitespace.
+- Removed silent skipping of invalid account entries; configuration is validated as a whole before client creation.
+- Kept `data/accounts.json` unchanged by validation; no automatic corrections or rewrites are performed.
+- Preserved the existing dashboard, authentication workflow, session encryption, reconnect logic, timers, and boosting behavior.
