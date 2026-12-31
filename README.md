@@ -1,13 +1,5 @@
 # ZyphyneBooster CLI
 
-## Screenshot
-
-![Input Password](Starting%20the%20Hour%20Boost.png)
-![Input Password](Input%20Password.png)
-![Input Password](Input%20Steam%20Guard%20Code.png)
-![Input Password](Boosting%20Process.png)
-![Input Password](Boosting%20Working.png)
-
 A lightweight Node.js command-line application for Steam account activity sessions. The CLI does not start a browser or Chromium.
 
 ## Requirements
@@ -105,3 +97,10 @@ ZyphyneBooster maintains a single Notepad-readable log at `data/connection-histo
 
 If a previous run ended without a clean shutdown, the next launch marks that session as interrupted; the missing end time and any unobserved connection state are not guessed. When the existing log is at least 1 MB, it is rotated before the next session: the previous log becomes `data/connection-history.old.log` and a fresh current log is created. Rotation happens between sessions so an active session remains together. The next rotation replaces the older backup.
 
+## Screenshot
+
+![Input Password](Starting%20the%20Hour%20Boost.png)
+![Input Password](Input%20Password.png)
+![Input Password](Input%20Steam%20Guard%20Code.png)
+![Input Password](Boosting%20Process.png)
+![Input Password](Boosting%20Working.png)
