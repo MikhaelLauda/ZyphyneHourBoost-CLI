@@ -1,7 +1,7 @@
 import 'dotenv/config';
-import { readFile } from 'node:fs/promises';
+import { readFile, appendFile } from 'node:fs/promises';
 import { parse } from 'jsonc-parser';
-import { ensureDataFiles, ACCOUNTS_FILE } from './config.js';
+import { ensureDataFiles, ACCOUNTS_FILE, DATA_DIR, validateAccountsConfig } from './config.js';
 import { loadSessions, saveSessions } from './session-store.js';
 import { encryptToken } from './security.js';
 import { writeSessionLog } from './session-log.js';
@@ -62,22 +62,39 @@ try {
     const first = accountParseErrors[0];
     throw new Error(`Invalid JSON/JSONC in ${ACCOUNTS_FILE} (parse error ${first.error} at offset ${first.offset}).`);
   }
+  const validation = validateAccountsConfig(config);
+  if (validation.errors.length) {
+    const report = [
+      '[CONFIG ERROR] data/accounts.json contains invalid settings:',
+      ...validation.errors.map((message, index) => `  ${index + 1}. ${message}`),
+      '',
+      'Fix the listed fields and run npm start again. No Steam accounts were connected.',
+      'The accounts.json file has not been modified.'
+    ].join('\n');
+    throw new Error(report);
+  }
+
+  if (validation.warnings.length) {
+    const timestamp = new Date().toISOString();
+    const warningLines = validation.warnings.map(message => `[${timestamp}] CONFIG_WARNING — ${message}`);
+    try {
+      await appendFile(`${DATA_DIR}/config-validation.log`, `${warningLines.join('\n')}\n`, 'utf8');
+    } catch (error) {
+      console.error(`\n[CONFIG WARNING] Could not write data/config-validation.log: ${error.message}`);
+    }
+    if (!process.stdout.isTTY) {
+      for (const warning of validation.warnings) console.warn(`[CONFIG WARNING] ${warning}`);
+    }
+  }
+
   const sessionLoad = await loadSessions(writeSessionLog);
   sessions = sessionLoad.sessions;
   if (sessionLoad.corrupted) {
     console.error(`\n[SESSION WARNING] ${sessionLoad.warning}`);
     console.error('[SESSION WARNING] The original sessions.json has been preserved. Saved sessions will not be used until replaced by a successful login.');
   }
-  if (!Array.isArray(config.accounts) || config.accounts.length === 0) {
-    console.error('No Steam accounts configured. Copy example.accounts.json to data/accounts.json and edit it.');
-    process.exit(0);
-  }
 
   for (const account of config.accounts) {
-    if (!account.accountName || !Array.isArray(account.games)) {
-      console.error('Skipping an invalid account: accountName and games[] are required.');
-      continue;
-    }
     const client = new SteamAccountClient(account, sessions[account.accountName] ?? null, secret);
     clients.set(account.accountName, client);
     client.on('status', render);
