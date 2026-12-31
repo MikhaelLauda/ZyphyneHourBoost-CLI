@@ -1,5 +1,13 @@
 # ZyphyneBooster CLI
 
+## Screenshot
+
+![Input Password](Starting%20the%20Hour%20Boost.png)
+![Input Password](Input%20Password.png)
+![Input Password](Input%20Steam%20Guard%20Code.png)
+![Input Password](Boosting%20Process.png)
+![Input Password](Boosting%20Working.png)
+
 A lightweight Node.js command-line application for Steam account activity sessions. The CLI does not start a browser or Chromium.
 
 ## Requirements
